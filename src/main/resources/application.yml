@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: service-pulse
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/servicepulse}
+    username: ${DB_USER:servicepulse}
+    password: ${DB_PASSWORD:servicepulse}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/schema.sql
+      continue-on-error: true
+
+monitor:
+  cron: ${MONITOR_CRON:0 * * * * *}
+  timeout-ms: ${MONITOR_TIMEOUT_MS:3000}
+  admin-password: ${MONITOR_ADMIN_PASSWORD:}
+  reader-password: ${MONITOR_READER_PASSWORD:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
